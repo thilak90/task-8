@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake Store Challenge</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f2f2f2;
+padding:20px;
+}
+
+.container{
+width:90%;
+margin:auto;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.controls{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-bottom:20px;
+}
+
+input,
+select{
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:16px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+#count{
+text-align:center;
+font-size:20px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+text-align:center;
+}
+
+.card img{
+width:150px;
+height:150px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+.card h3{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.card p{
+margin:8px 0;
+}
+
+.noProduct{
+text-align:center;
+font-size:25px;
+color:red;
+margin-top:40px;
+}
+
+.error{
+text-align:center;
+font-size:24px;
+color:red;
+margin-top:50px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Fake Store API Challenge</h1>
+
+<div class="controls">
+
+<input
+type="text"
+id="search"
+placeholder="Search Product"
+onkeyup="searchProduct()">
+
+<select id="category" onchange="filterCategory()">
+
+<option value="all">All Categories</option>
+
+<option value="electronics">Electronics</option>
+
+<option value="jewelery">Jewellery</option>
+
+<option value="men's clothing">Men's Clothing</option>
+
+<option value="women's clothing">Women's Clothing</option>
+
+</select>
+
+<select id="price" onchange="filterPrice()">
+
+<option value="all">All Prices</option>
+
+<option value="50">Below $50</option>
+
+<option value="100">Below $100</option>
+
+<option value="200">Below $200</option>
+
+<option value="500">Below $500</option>
+
+</select>
+
+</div>
+
+<div id="count">
+Total Products : 0
+</div>
+
+<div id="products" class="products">
+
+</div>
+
+</div>
+
+<script src="/script2.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Product Store</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.top-bar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    width:250px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+select{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+#count{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.15);
+    text-align:center;
+}
+
+.card img{
+    width:150px;
+    height:150px;
+    object-fit:contain;
+    margin-bottom:10px;
+}
+
+.card h3{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.card p{
+    margin:8px 0;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.error{
+    text-align:center;
+    color:red;
+    margin-top:50px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Mini Product Store</h1>
+
+<div class="top-bar">
+
+<input
+type="text"
+id="search"
+placeholder="Search Product..."
+onkeyup="searchProduct()">
+
+<select id="category" onchange="filterCategory()">
+
+<option value="all">All Categories</option>
+
+<option value="electronics">Electronics</option>
+
+<option value="jewelery">Jewellery</option>
+
+<option value="men's clothing">Men's Clothing</option>
+
+<option value="women's clothing">Women's Clothing</option>
+
+</select>
+
+<div id="count">
+Total Products : 0
+</div>
+
+</div>
+
+<div class="products" id="products"></div>
+
+</div>
+
+<script src="/script1.js"></script>
+
+</body>
+</html>
